@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curcumine</title>
+  <meta name="description" content="White Flour - Artisan bakery & café (Tailwind CSS version)">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            spicy: ['"Spicy Rice"', 'cursive'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brown: '#8B4513',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spicy+Rice&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    :root {
+      --gold: #ff9900;
+      --brown: #8B4513;
+    }
+
+    /* Loader animation */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #8B4513 0%, #DEB887 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      overflow: hidden
+    }
+
+    .loader-circle {
+      width: 70px;
+      height: 70px;
+      border: 6px solid #fff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg)
+      }
+
+      100% {
+        transform: rotate(360deg)
+      }
+    }
+
+    .loading-progress {
+      height: 4px;
+      background: #fff;
+      border-radius: 2px;
+      animation: loading 2s linear infinite;
+      width: 0
+    }
+
+    @keyframes loading {
+      0% {
+        width: 0
+      }
+
+      50% {
+        width: 70%
+      }
+
+      100% {
+        width: 100%
+      }
+    }
+
+    /* Smooth fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all .7s ease-in-out
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    /* Parallax */
+    .parallax {
+      min-height: 80vh;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed
+    }
+
+    @media (max-width: 768px) {
+      .parallax {
+        background-attachment: scroll
+      }
+    }
+
+    /* Contact overlay */
+    .golden-card {
+      backdrop-filter: blur(6px);
+      animation: slideUp .8s ease both;
+    }
+
+    @keyframes slideUp {
+      0% {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    /* Transitions for hover & section entry */
+    section,
+    header,
+    footer {
+      transition: background-color .4s ease, color .4s ease, transform .4s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+  <style>
+    /* Basic setup */
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: black;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .black-section {
+      text-align: center;
+      padding: 100px 20px;
+      background-color: #111010;
+      position: relative;
+    }
+
+    /* Product heading and paragraph */
+    .product-content h2 {
+      font-family: 'Spicy Rice', cursive;
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    .product-content p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .primary-btn {
+      background: #ffcc00;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 100;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      animation: fadeInUp 1.5s ease-in-out;
+      font-family: 'Spicy Rice', cursive;
+    }
+
+    .primary-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    /* Circle section */
+    .circle-section {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 80px;
+      flex-wrap: wrap;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    .circle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .circle img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffcc00;
+      transition: transform 0.4s ease;
+    }
+
+    .circle img:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .circle p {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: #f1f1f1;
+      font-weight: 100;
+
+      font-family: 'Spicy Rice', cursive;
+    }
+
+    /* Decorative line */
+    .line {
+      width: 0;
+      height: 3px;
+      background-color: #fff;
+      margin: 50px auto 0;
+      animation: growLine 2s ease-in-out forwards;
+    }
+
+    /* 🔹 Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes growLine {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 200px;
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .logo {
+      width: 120px;
+      height: auto;
+      margin-bottom: 20px;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+
+    .logo:hover {
+      opacity: 1;
+    }
+
+
+    .nav-links {
+      margin: 15px 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-weight: 500;
+      font-size: 18px;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #00aaff;
+    }
+
+    .social-links {
+      margin-top: 20px;
+    }
+
+    .social-links a {
+
+      color: white;
+      font-size: 26px;
+      margin: 0 12px;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #e1306c;
+    }
+
+    .social-links a:nth-child(2):hover {
+      color: #3b5998;
+    }
+
+    .social-links a:nth-child(3):hover {
+      color: #1da1f2;
+    }
+
+    .footer {
+      width: 100%;
+      text-align: center;
+      background-color: #000;
+      padding: 10px 0;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+
+
+    .footer-line {
+      width: 90%;
+      height: 1px;
+      background-color: white;
+      margin: 0 auto 10px;
+      opacity: 0.5;
+    }
+
+    .footer p {
+      color: white;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .footer a {
+      color: #00aaff;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body class="font-inter text-gray-800 antialiased scroll-smooth">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="text-center text-white">
+      <div class="text-4xl mb-3 animate-bounce" style="animation: bounce 2s infinite">🥜</div>
+      <div class=" font-spicy  text-6xl font-semibold mb-4 opacity-90">Curcumine</div>
+      <div class="w-48 h-1 bg-white/30 rounded overflow-hidden mx-auto">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="fixed top-0 w-full z-40 transition-all duration-500">
+    <nav id="navbar" class="transition-all duration-500">
+      <div class="container mx-auto px-4 py-4 mt-[-5%] md:mt-[-2%] flex items-center justify-between">
+        <div class="flex items-center gap-3 text-2xl">
+          <img class="md:h-[150px] md:ml-5  h-14 w-14 md:w-[150px]" src="logo.png" alt="logo">
+        </div>
+
+        <div class="hidden text-white md:flex text-2xl md:mr-64 items-center gap-8">
+          <a href="#home" class="hover:text-yellow-400 transition">Home</a>
+          <a href="#about" class="hover:text-yellow-400 transition">About</a>
+          <a href="#contact" class="hover:text-yellow-400 transition">Contact</a>
+        </div>
+
+        <button id="nav-toggle" class="md:hidden p-2">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="nav-menu" class="md:hidden hidden bg-white/95 border-t">
+        <div class="px-4 py-4 flex flex-col gap-3">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+  <main class="">
+    <!-- <section id="home" class="bg-gradient-to-br from-[#F5F5DC] to-[#DEB887] min-h-screen flex items-center"> -->
+    <section id="home"
+      class="relative md:h-[100vh] w-full h-[40vh] flex items-end justify-start text-center md:px-6 pl-5 ">
+      <!-- Overlay -->
+      <img src="curcmine.png" class="absolute md:h-[100vh] h-[40vh] md:w-full inset-0 bg-black/40">
+
+      <!-- Content -->
+      <div class="relative z-10 max-w-2xl md:ml-20  md:w-full/3  mt-14 w-[50%] mb-10 md:mb-28">
+        <h1 class="font-spicy text-2xl md:text-8xl text-white md:mb-4 text-shadow">
+          Discover The World of Taste
+        </h1>
+        <p class="text-[#f7d68d] text-[12px] md:text-xl md:leading-relaxed mb-2 md:mb-8">
+          Discover the golden power of pure turmeric — organically harvested and crafted for your health & flavor.
+        </p>
+        <button class="primary-btn">Explore Products</button>
+        <!-- <a href="#"
+         class=" spicy-font inline-block bg-[#f4b400] text-black md:text-lg text-sm font-semibold md:py-3 md:px-8 py-2 px-2 rounded-full transition-transform duration-300 hover:bg-[#ffcf40] hover:scale-105">
+         Explore Products
+      </a> -->
+      </div>
+      <!-- <img src="logo.png" class="absolute  h-48 w-48 md:h-[400px] md:w-[400px]  md:mt-[-29vh] mt-[10vh] z-99 mx-auto" alt=""> -->
+    </section>
+
+
+    <section class="black-section bg-black ">
+      <div class="product-content">
+        <h2>Product</h2>
+        <p class="text-white">We deliver reliable, innovative, and future-ready technology solutions that help
+          businesses grow faster and smarter.</p>
+        <button class="primary-btn">Spicy Masala</button>
+      </div>
+
+      <!-- 🔹 Circular images section -->
+      <div class="circle-section">
+        <div class="circle">
+          <img src="teri.jpg" alt="Turmeric Product 1">
+          <p>Pure Turmeric Essence</p>
+        </div>
+        <div class="circle">
+          <img src="colaag.jpg" alt="Turmeric Product 2">
+          <p>Golden Spice Blend</p>
+        </div>
+        <div class="circle">
+          <img src="blur.jpg" alt="Turmeric Product 2">
+          <p>Golden Spice Blend</p>
+        </div>
+      </div>
+
+      <!-- 🔹 Decorative line -->
+      <div class="line"></div>
+    </section>
+    <!-- Other sections remain unchanged for brevity -->
+
+
+    <!-- SERVICES -->
+    <section class="bg-black  py-20">
+      <div class="container bg-[#252424] md:w-[80vw] py-24 mx-auto px-4">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="font-spicy text-4xl md:text-6xl text-white">Why us?</h2>
+          <p class="text-white mt-3">Everything you need for a perfect visit</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-4">
+          <div class="relative bg-[111010]  p-6 rounded-xl  hover:-translate-y-1 transition">
+            <div class="bg-[] md:flex items-center justify-center">
+
+              <div class=" text-3xl z-10 "><img class="hidden md:block   h-[200px] w-[200px] ml-[10%]  rounded-full"
+                  src="blur.jpg" alt="" srcset=""></div>
+              <div class="bg-[#111010] px-8 py-9 rounded-lg">
+
+                <h3 class="font-spicy text-xl text-white mb-2">Dine-In Experience</h3>
+                <p class="text-sm text-white">Cozy indoor seating and outdoor </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative bg-[111010]  p-6 rounded-xl  hover:-translate-y-1 transition">
+            <div class="bg-[] md:flex items-center justify-center">
+
+              <div class="bg-[#111010] px-8 py-9 rounded-lg">
+
+                <h3 class="font-spicy text-xl text-white  mb-2">Delivery & Takeaway</h3>
+                <p class="text-sm text-white">Fresh food delivered to your doorstep</p>
+              </div>
+              <div class=" text-3xl z-10 "><img class="hidden md:block   h-[200px] w-[200px] ml-[-10%]  rounded-full"
+                  src="teri.jpg" alt="" srcset=""></div>
+            </div>
+          </div>
+
+          <div class="relative bg-[111010]  p-6 rounded-xl  hover:-translate-y-1 transition">
+            <div class="bg-[] md:flex items-center justify-center">
+
+              <div class=" text-3xl z-10 "><img class="hidden md:block   h-[200px] w-[200px] ml-[10%]  rounded-full"
+                  src="colaag.jpg" alt="" srcset=""></div>
+              <div class="bg-[#111010] px-8 py-9 rounded-lg">
+
+                <h3 class="font-spicy text-xl text-white mb-2">Work-Friendly</h3>
+                <p class="text-sm text-white">Perfect space for laptop work </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative bg-[111010]  p-6 rounded-xl  hover:-translate-y-1 transition">
+            <div class="bg-[] md:flex items-center justify-center">
+
+              <div class="bg-[#111010] px-8 py-9 rounded-lg">
+
+                <h3 class="font-spicy text-xl text-white mb-2">Accessible</h3>
+                <p class="text-sm text-white">accessible entrance and facilities</p>
+              </div>
+              <div class=" text-3xl z-10 "><img class="hidden md:block   h-[200px] w-[200px] ml-[-10%]  rounded-full"
+                  src="blur.jpg" alt="" srcset=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- make the ordinary -->
+    <section id="" class="relative h-[100vh] flex justify-center w-full md:py-0 py-10 "
+      style="background-image: url('make_ordinary.png'); background-repeat: no-repeat;background-position: center;background-size: cover;">
+      <!-- <video class="parallax w-full " muted loop autoplay src="file.mp4"></video> -->
+      <!-- <div class="parallax" style="background-image: url('https://imgs.search.brave.com/mK7nCKa3JHsCYSIuq_z-V0jh-GI_6Dqe6iN0EjQiZBA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jb2xv/dXJmdWwtdmFyaW91/cy1oZXJicy1zcGlj/ZXMtY29va2luZy1j/b2xvdXJmdWwtdmFy/aW91cy1oZXJicy1z/cGljZXMtY29va2lu/Zy13b29kZW4tYm9h/cmQtMTEzNjU0Nzc0/LmpwZw')"></div> -->
+
+      <div class=" flex items-center justify-center h-full w-full bg-black/40 px-10 pointer-events-none">
+        <div class="  text-white">
+          <h1 class=" text-center md:text-7xl text-6xl mb-3 text-white font-spicy px-48">Make The ordinary,
+            Extraordinary</h1>
+          <!-- <h2 class="text-2xl font- text-white mb-1 text-center ">Have a Golden Question?</h2> -->
+          <p class="text-white mb-4 md:text-[16px] font-bold text-center pt-10 px-48">Unleash the full potential of
+            Lorem ipsum, dolor reprehenderit minus possimus rem totam nisi? Debitis alias quibusdam suscipit, accusamus
+            magni nihil? Reach out to our Turmeric experts for bulk orders, partnerships, or any query!</p>
+
+        </div>
+      </div>
+    </section>
+
+<!-- our commitment -->
+
+<!-- our commitment -->
+
+  <section class="py-16  w-full text-center">
+    <h2 class="font-spicy text-white  text-4xl px-24 md:text-5xl pt-24 mb-10">Our Commitment To <br> Quality</h2>
+    <p class="text-white text-sm md:text-base mb-12">
+      Explore the Features That Set Us Apart.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 px-6 md:px-6 max-w-6xl mt-24 mx-auto">
+      
+      <!-- Card 1 -->
+      <div class="bg-[#111010] h-[400px] hover:bg-amber-400 transform-900 transition   p-8 rounded-xl shadow-lg flex flex-col items-center text-center">
+        <i class="fas fa-globe text-8xl text-yellow-500 mb-24"></i>
+        <h3 class="font-spicy text-white text-xl mb-2">Global Sourcing</h3>
+        <p class="text-white text-sm">
+          Our premium products are sourced from the best importers, suppliers, and growers from around the world.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-[#111010] h-[400px] hover:bg-amber-400 transform-900 transition   p-8 rounded-xl shadow-lg flex flex-col items-center text-center">
+        <i class="fas fa-shopping-bag text-8xl text-yellow-500 mb-14"></i>
+        <h3 class="font-spicy text-white text-xl mb-2">Custom Orders</h3>
+        <p class="text-white text-sm">
+          We have no pre-set quantities or case requirements. Order as little as ¼ pound of any particular item.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-[#111010] h-[400px] hover:bg-amber-400 transform-900 transition   p-8 rounded-xl shadow-lg flex flex-col items-center text-center">
+        <i class="fas fa-shipping-fast text-8xl text-yellow-500 mb-14"></i>
+        <h3 class="font-spicy text-white text-xl mb-2">Same-Day Shipping</h3>
+        <p class="text-white text-sm">
+          All orders placed by 12PM CST ship the same day with free shipping on orders over 10 pounds.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+    <!-- PARALLAX + CONTACT FORM OVERLAY -->
+    <section id="contact" class="relative mt-5 md:py-0 py-10 ">
+      <video class="parallax w-full " muted loop autoplay src="file.mp4"></video>
+      <!-- <div class="parallax" style="background-image: url('https://monikajha100.github.io/pr/teri.jpg')"></div> -->
+
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="golden-card pointer-events-auto w-11/12 max-w-md p-8 rounded-xl bg-[#111010] shadow-2xl border-t-4"
+          style="border-color:var(--gold)">
+          <h1 class=" text-center text-6xl mb-3 text-amber-400 font-spicy">Contact us</h1>
+          <h2 class="text-2xl font-playfair text-white mb-1">Have a Golden Question?</h2>
+          <p class="text-white mb-4">Reach out to our Turmeric experts for bulk orders, partnerships, or any query!</p>
+
+          <form class="space-y-3">
+            <input type="text" placeholder="Your Name" required
+              class="w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]" />
+            <input type="email" placeholder="Your Email" required
+              class="w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]" />
+            <textarea placeholder="Your Message or Query" rows="3" required
+              class="w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-[color:var(--gold)]"></textarea>
+            <button type="submit" class="w-full py-3 rounded-full font-bold text-white"
+              style="background:var(--gold)">Send Golden Message →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- icons -->
+    <section class="hero">
+      <div class="hero-content bg-[#111111] mt-20 rounded-2xl ">
+        <div class="text-center mx-auto">
+
+          <img src="logo.png" alt="Logo" class="mx-auto mt-[-10%] h-[300px] w-[300px] logo">
+        </div>
+
+
+        <nav class="mt-[-3%] nav-links">
+          <a class="cursor-pointer" href="#">Home</a>
+          <a class="cursor-pointer" href="#">Contact</a>
+          <a class="cursor-pointer" href="#">About Us</a>
+        </nav>
+
+
+        <div class="social-links">
+          <a href="https://instagram.com/yourpage" target="_blank"><i class="h-48 fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com/yourpage" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://twitter.com/yourpage" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </section>
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <p>© 2025 Curcumine | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </footer>
+
+  </main>
+
+  <!-- <footer class="bg-[color:var(--brown)] text-white py-12 mt-8">
+      <div class="text-center text-white/80">© 2025 White Flour. All rights reserved.</div>
+  </footer> -->
+
+  <script>
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loading-screen');
+      loader.style.transition = 'opacity .6s ease';
+      loader.style.opacity = '0';
+      setTimeout(() => loader.remove(), 600);
+      document.querySelectorAll('.lazy-load').forEach(img => { const src = img.dataset.src; if (src) { img.src = src; } });
+    });
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+      document.getElementById('nav-menu').classList.toggle('hidden');
+    });
+    const io = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > window.innerHeight * 0.9) { // ~100vh
+        //  navbar.classList.add("bg-black/90", "backdrop-blur-md", "shadow-lg");
+      } else {
+        //navbar.classList.remove("bg-black/90", "backdrop-blur-md", "shadow-lg");
+      }
+    });
+
+
+  </script>
+</body>
+
+</html>
